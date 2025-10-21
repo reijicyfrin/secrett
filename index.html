@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>secret</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather&display=swap');
+
+  body {
+    background: #fdf6e3; /* plain warm cream background */
+    margin: 0;
+    padding: 0;
+    font-family: 'Merriweather', serif;
+    color: #5b4636;
+    user-select: none;
+  }
+
+  .container {
+    max-width: 700px;
+    background: rgba(255, 248, 220, 0.9);
+    margin: 1rem auto; /* reduced margin from 3rem to 1rem */
+    padding: 2rem 3rem 3rem 3rem;
+    border: 4px solid #a67c52;
+    box-shadow: 0 0 25px 5px rgb(166 124 82 / 0.5);
+    border-radius: 15px;
+  }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.2rem;
+    margin-bottom: 0.2rem;
+    color: #7b4e1b;
+    text-align: center;
+    text-shadow: 1px 1px 0 #f6eadb;
+  }
+  h3 {
+    font-style: italic;
+    font-weight: 400;
+    text-align: center;
+    margin-top: 0;
+    color: #8c6b3d;
+  }
+  p {
+    font-size: 1.25rem;
+    line-height: 1.7;
+    margin: 1.5rem 0;
+    padding-left: 0; /* no left border */
+    border-left: none;
+  }
+  .footer {
+    font-family: 'Great Vibes', cursive;
+    text-align: right; /* aligned right */
+    font-size: 1.6rem;
+    margin-top: 3rem;
+    color: #7b4e1b;
+  }
+  .tap-message {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 1rem;
+    font-style: italic;
+    color: #a67c52;
+    user-select: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h3></h3>
+  <h1>To my dearest, Faye</h1>
+  <p>     Pinipili at paulit-ulit kong ialay sa'yo ang aking puso, dahil kahit sa tamis ng pag-ibig, may tamis na hindi matutumbasan. Isang walang tigil na paghahanap na ikaw lamang ang aking kinakain, ang aking nilulunod sa salita at gawa. </p>
+  
+  <p>Sa bawat araw na lumilipas, lalo kitang minamahal ng buong puso. Hindi kita kayang mawala sa buhay ko dahil sa'yo lang ako nakaranas ng ganito na kailanman ay hindi ko naisip na mararamdaman ko. Ultimo, ang pait ng nararamdaman ko sa tuwing malayo ang loob mo.
+  
+  <p>Sa mga oras na hindi tayo okay, palagi kang laman ng isip at panalangin ko. Hindi ako perpekto, pero tapat ang damdamin ko para sa'yo, walang ibang hahanapin kundi ikaw kahit pa lasunin mo.</p>
+  <p>Salamat sa pagiging ikaw, sa pag-unawa mo sa akin nang buong-buo, at sa pagbibigay ng pagkakataon na mahalin kita ng paulit-ulit kahit sa pagkakamali ko'y hinahayaan mo akong makabawi.</p>
+  
+  <p>Mahal na mahal kita hanggang sa maging tayo'y isang walang hanggang iisang kaluluwa na walang sinuman ang makakapaghiwalay.</p>
+ 
+  <p class="footer"><strong></strong></p>
+  <div class="tap-message">...</div>
+</div>
+
+<audio id="background-audio" loop preload="auto" style="display:none" >
+  <source src="pagibig.mp3" type="audio/mpeg" />
+  Your browser does not support the audio element.
+</audio>
+
+<script>
+  const audio = document.getElementById('background-audio');
+  const tapMessage = document.querySelector('.tap-message');
+  function playBackgroundMusic() {
+    audio.volume = 0.25;
+    audio.play().then(() => {
+      tapMessage.textContent = "iaalay ang sarili para sa pag-ibig mo";
+    }).catch(() => {
+      tapMessage.textContent = "Tap again to play music.";
+    });
+    window.removeEventListener('click', playBackgroundMusic);
+  }
+  window.addEventListener('click', playBackgroundMusic);
+</script>
+
+</body>
+</html>
